@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="zaiBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="48%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#5B21B6"/>
+    </linearGradient>
+    <linearGradient id="zaiSheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.14"/>
+    </linearGradient>
+    <filter id="zShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#2E1065" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+  <rect x="52" y="52" width="920" height="920" rx="228" fill="url(#zaiBg)"/>
+  <rect x="52" y="52" width="920" height="920" rx="228" fill="url(#zaiSheen)"/>
+  <rect x="60" y="60" width="904" height="904" rx="220" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="12"/>
+  <path
+    filter="url(#zShadow)"
+    d="M316 292 H708 C726 292 738 312 727 328 L442 708 H708 C722 708 734 720 734 734 V762 C734 776 722 788 708 788 H316 C298 788 286 768 297 752 L582 372 H316 C302 372 290 360 290 346 V318 C290 304 302 292 316 292 Z"
+    fill="#FFFFFF"
+  />
+</svg>

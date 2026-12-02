@@ -1,0 +1,124 @@
+:root {
+  --accent: #8b5cf6;
+  --accent-rgb: 139, 92, 246;
+  --radius: 14px;
+  --radius-sm: calc(max(4px, var(--radius) - 5px));
+  --radius-lg: calc(var(--radius) + 4px);
+  --surface-opacity: 0.78;
+  --blur-strength: 10px;
+  --shadow-strength: 0.5;
+
+  --transition-micro: 120ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-fast: 160ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-normal: 200ms cubic-bezier(0.2, 0, 0, 1);
+
+  --font-sans: "Inter", "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont,
+    system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", monospace;
+}
+
+/* Dark Mode Palette (Default) */
+html[data-theme="dark"] {
+  --bg-canvas: #080b14;
+  --bg-ambient: radial-gradient(
+      circle at 12% 8%,
+      rgba(var(--accent-rgb), 0.13),
+      transparent 42%
+    ),
+    radial-gradient(circle at 88% 92%, rgba(var(--accent-rgb), 0.08), transparent 45%),
+    #080b14;
+  --surface-base-rgb: 17, 22, 38;
+  --surface-elevated-rgb: 24, 30, 50;
+  --surface-card-rgb: 20, 26, 44;
+  --surface-solid: #111626;
+  --surface-solid-elevated: #171e33;
+  --surface-solid-hover: #1f2842;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --border-subtle: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --input-bg: rgba(10, 14, 26, 0.65);
+  --scrollbar-thumb: rgba(148, 163, 184, 0.22);
+  --scrollbar-thumb-hover: rgba(148, 163, 184, 0.38);
+  --shadow-color: 2, 6, 23;
+}
+
+/* Light Mode Palette */
+html[data-theme="light"] {
+  --bg-canvas: #eef2f9;
+  --bg-ambient: radial-gradient(
+      circle at 12% 8%,
+      rgba(var(--accent-rgb), 0.11),
+      transparent 40%
+    ),
+    radial-gradient(circle at 88% 92%, rgba(var(--accent-rgb), 0.07), transparent 44%),
+    #eef2f9;
+  --surface-base-rgb: 255, 255, 255;
+  --surface-elevated-rgb: 248, 250, 252;
+  --surface-card-rgb: 255, 255, 255;
+  --surface-solid: #ffffff;
+  --surface-solid-elevated: #f8fafc;
+  --surface-solid-hover: #f1f5f9;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --border-subtle: rgba(15, 23, 42, 0.085);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --input-bg: rgba(241, 245, 249, 0.88);
+  --scrollbar-thumb: rgba(100, 116, 139, 0.28);
+  --scrollbar-thumb-hover: rgba(100, 116, 139, 0.46);
+  --shadow-color: 15, 23, 42;
+}
+
+/* Rounded Glass Surface Computation */
+html[data-style="glass"] {
+  --panel-bg: rgba(var(--surface-base-rgb), var(--surface-opacity));
+  --card-bg: rgba(var(--surface-card-rgb), calc(min(0.96, var(--surface-opacity) + 0.06)));
+  --elevated-bg: rgba(var(--surface-elevated-rgb), calc(min(0.98, var(--surface-opacity) + 0.12)));
+  --panel-backdrop: blur(var(--blur-strength));
+  --panel-shadow: 0 12px 32px rgba(var(--shadow-color), calc(0.28 * var(--shadow-strength)));
+  --card-shadow: 0 6px 18px rgba(var(--shadow-color), calc(0.22 * var(--shadow-strength)));
+}
+
+/* Classic Solid Surface Computation */
+html[data-style="solid"] {
+  --bg-ambient: var(--bg-canvas);
+  --panel-bg: var(--surface-solid);
+  --card-bg: var(--surface-solid-elevated);
+  --elevated-bg: var(--surface-solid-hover);
+  --panel-backdrop: none;
+  --panel-shadow: 0 4px 12px rgba(var(--shadow-color), calc(0.18 * var(--shadow-strength)));
+  --card-shadow: 0 2px 6px rgba(var(--shadow-color), calc(0.14 * var(--shadow-strength)));
+}
+
+/* Animation Intensity Levels & Reduced Motion */
+html[data-motion="off"] {
+  --transition-micro: 0ms linear;
+  --transition-fast: 0ms linear;
+  --transition-normal: 0ms linear;
+}
+
+html[data-motion="subtle"] {
+  --transition-micro: 110ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-fast: 160ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-normal: 190ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html[data-motion="full"] {
+  --transition-micro: 135ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 185ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-normal: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-micro: 0ms linear !important;
+    --transition-fast: 0ms linear !important;
+    --transition-normal: 0ms linear !important;
+  }
+}
