@@ -24,7 +24,7 @@ jobs:
             os: macos-13
             args: "--target x86_64-apple-darwin"
           - name: macOS Apple Silicon ARM64
-            os: macos-14
+            os: macos-15
             args: "--target aarch64-apple-darwin"
 
     runs-on: ${{ matrix.os }}
@@ -48,7 +48,7 @@ jobs:
       - name: Setup Rust stable toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.os == 'macos-13' && 'x86_64-apple-darwin' || matrix.os == 'macos-14' && 'aarch64-apple-darwin' || '' }}
+          targets: ${{ matrix.os == 'macos-13' && 'x86_64-apple-darwin' || matrix.os == 'macos-15' && 'aarch64-apple-darwin' || '' }}
 
       - name: Cache Rust build artifacts
         uses: Swatinem/rust-cache@v2
